@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف | Luna Invitations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#062c25;
+  --green2:#0b4034;
+  --gold:#d8b66d;
+  --cream:#f5eddb;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--green);
+  color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  text-align:center;
+}
+button,a {font-family:inherit}
+button {cursor:pointer}
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%,#ffffff12 0 2px,transparent 4px),
+    radial-gradient(circle at 80% 60%,#ffffff12 0 3px,transparent 5px),
+    radial-gradient(ellipse at bottom,#17604b 0%,#062c25 65%);
+  background-size:90px 90px,130px 130px,cover;
+}
+.gold {color:var(--gold)}
+.brand {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  direction:ltr;
+}
+.screen {
+  display:none;
+  min-height:100vh;
+  padding:35px 20px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:fade .8s ease;
+}
+.screen.active {display:flex}
+@keyframes fade {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+h1,h2,.names,.quran {
+  font-family:'Amiri',serif;
+  font-weight:400;
+}
+h1 {font-size:43px;color:var(--gold)}
+h2 {font-size:35px;color:var(--gold)}
+p {line-height:2}
+button.primary,.primary {
+  background:var(--gold);
+  color:#18372d;
+  border:0;
+  border-radius:30px;
+  padding:13px 28px;
+  font-size:15px;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary {
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:30px;
+  padding:11px 25px;
+}
+.envelope {
+  width:230px;
+  height:155px;
+  position:relative;
+  margin:35px auto;
+  background:#d8bd83;
+  border-radius:5px;
+  box-shadow:0 15px 40px #0007;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#b99554;
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  transform-origin:top;
+  transition:transform .8s;
+  z-index:2;
+}
+.envelope.open:before {
+  transform:rotateX(180deg);
+}
+.envelope:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#e9d8b2;
+  clip-path:polygon(0 100%,50% 42%,100% 100%);
+}
+.seal {
+  position:relative;
+  z-index:3;
+  background:#7e302b;
+  color:#f4dca6;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:'Amiri',serif;
+  font-size:21px;
+}
+.hint {font-size:12px;color:#d4c49d}
+.phone-card {
+  width:100%;
+  max-width:370px;
+  border:1px solid #c8a75e;
+  border-radius:28px;
+  padding:25px 20px;
+  background:#082c26cc;
+  box-shadow:0 15px 55px #0006;
+}
+.names {
+  font-size:52px;
+  line-height:1.5;
+  color:#f8e6bb;
+}
+.cover {
+  min-height:370px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-radius:18px;
+  padding:25px 10px;
+  background:
+    linear-gradient(180deg,#071d25aa,#071d2540,#071d25dd),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85') center/cover;
+}
+.cover .date {
+  margin-top:35px;
+  font-size:18px;
+  color:white;
+}
+.section-card {
+  width:100%;
+  max-width:430px;
+  padding:27px 20px;
+  margin:12px auto;
+  border:1px solid #b89a5c;
+  border-radius:18px;
+  background:#0b3b31dd;
+}
+.quran {
+  font-size:25px;
+  line-height:2.1;
+  color:#f5e5c1;
+}
+.line {
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:20px auto;
+}
+.calendar {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  direction:ltr;
+  margin:20px 0;
+}
+.calendar span {
+  padding:7px 0;
+  font-size:12px;
+}
+.calendar .chosen {
+  background:var(--gold);
+  color:#18372d;
+  border-radius:50%;
+}
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  direction:ltr;
+  margin:20px 0;
+}
+.time {
+  background:#164c3d;
+  border:1px solid #b89a5c;
+  border-radius:10px;
+  min-width:65px;
+  padding:12px 5px;
+}
+.time strong {
+  display:block;
+  color:var(--gold);
+  font-size:22px;
+}
+.time small {font-size:10px}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #b99b63;
+  background:#f7f0e2;
+  color:#18372d;
+  margin:7px 0;
+  font:inherit;
+}
+textarea {min-height:90px;resize:vertical}
+footer {
+  padding:30px 15px;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  direction:ltr;
+}
+</style>
+</head>
+
+<body>
+<div class="background"></div>
+
+<!-- 1: الظرف -->
+<section class="screen active" id="envelope">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>لديك دعوة زفاف خاصة</h2>
+  <p>هناك لحظات جميلة تستحق أن تُفتح بكل حب</p>
+
+  <div class="envelope" id="envelopeBox" onclick="openEnvelope()">
+    <div class="seal">♥</div>
+  </div>
+
+  <p class="hint">اضغط على الظرف لفتح الدعوة</p>
+</section>
+
+<!-- 2: أسماء العروسين -->
+<section class="screen" id="cover">
+  <div class="brand">LUNA INVITATIONS</div>
+  <div class="phone-card">
+    <div class="cover">
+      <p class="gold">بكل الحب ندعوكم لمشاركتنا فرحتنا</p>
+      <div class="names">
+        <span id="groomCover">أحمد</span>
+        <div class="gold">و</div>
+        <span id="brideCover">ليلى</span>
+      </div>
+      <div class="line"></div>
+      <p class="date" id="dateCover">15 يونيو 2027</p>
+      <p class="hint">ننتظركم لتكتمل فرحتنا</p>
+    </div>
+  </div>
+  <button class="primary" onclick="go('quran')">افتح الدعوة</button>
+</section>
+
+<!-- 3: الآية -->
+<section class="screen" id="quran">
+  <div class="brand">LUNA INVITATIONS</div>
+  <div class="section-card">
+    <div class="gold">بسم الله الرحمن الرحيم</div>
+    <div class="line"></div>
+    <div class="quran">
+      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+    </div>
+    <div class="line"></div>
+    <small class="gold">سورة الروم، الآية 21</small>
+  </div>
+  <button class="primary" onclick="go('calendar')">متابعة الدعوة</button>
+</section>
+
+<!-- 4: التقويم والعد التنازلي -->
+<section class="screen" id="calendar">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>موعد حكايتنا</h2>
+  <div class="section-card">
+    <div class="gold" id="calendarMonth">يونيو 2027</div>
+    <div class="calendar" id="calendarGrid"></div>
+    <div class="line"></div>
+    <p id="dateText">الثلاثاء 15 يونيو 2027</p>
+    <p class="gold">الوقت المتبقي على يومنا الكبير</p>
+    <div class="countdown">
+      <div class="time"><strong id="days">00</strong><small>يوم</small></div>
+      <div class="time"><strong id="hours">00</strong><small>ساعة</small></div>
+      <div class="time"><strong id="minutes">00</strong><small>دقيقة</small></div>
+      <div class="time"><strong id="seconds">00</strong><small>ثانية</small></div>
+    </div>
+  </div>
+  <button class="primary" onclick="go('details')">تفاصيل الحفل</button>
+</section>
+
+<!-- 5: تفاصيل الحفل -->
+<section class="screen" id="details">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>برنامج يومنا</h2>
+  <div class="section-card">
+    <p class="gold">✦ استقبال الضيوف ✦</p>
+    <p>الساعة 18:30</p>
+    <div class="line"></div>
+    <p class="gold">✦ بداية الاحتفال ✦</p>
+    <p>الساعة 19:00</p>
+    <div class="line"></div>
+    <p class="gold">✦ العشاء والسهرة ✦</p>
+    <p>الساعة 20:00</p>
+  </div>
+  <button class="primary" onclick="go('gallery')">صورنا</button>
+</section>
+
+<!-- 6: معرض الصور -->
+<section class="screen" id="gallery">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>لحظات من حكايتنا</h2>
+  <div class="section-card">
+    <p>هنا تبدأ ذكرياتنا الجميلة...</p>
+    <img class="photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="صورة زفاف">
+    <img class="photo" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85" alt="أجواء الزفاف">
+  </div>
+  <button class="primary" onclick="go('location')">مكان الحفل</button>
+</section>
+
+<!-- 7: الموقع -->
+<section class="screen" id="location">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>بانتظاركم</h2>
+  <div class="section-card">
+    <p class="gold">قاعة الأفراح</p>
+    <p id="venueName">اسم قاعة الأفراح</p>
+    <p id="venueAddress">عنوان القاعة، هولندا</p>
+    <a class="primary" id="mapLink" href="https://www.google.com/maps" target="_blank">
+      فتح الموقع على الخريطة
+    </a>
+  </div>
+  <button class="primary" onclick="go('rsvp')">تأكيد الحضور</button>
+</section>
+
+<!-- 8: تأكيد الحضور -->
+<section class="screen" id="rsvp">
+  <div class="brand">LUNA INVITATIONS</div>
+  <h2>هل ستشاركوننا فرحتنا؟</h2>
+  <div class="section-card">
+    <p>يسعدنا معرفة ردكم ❤️</p>
+    <form id="rsvpForm">
+      <input id="guestName" placeholder="الاسم الكامل" required>
+
+      <select id="attendance" required>
+        <option value="">اختر حالة الحضور</option>
+        <option value="سأحضر بكل سرور">نعم، سأحضر بكل سرور</option>
+        <option value="لن أتمكن من الحضور">للأسف لن أتمكن من الحضور</option>
+      </select>
+
+      <select id="guests">
+        <option value="1">عدد الأشخاص: 1</option>
+        <option value="2">عدد الأشخاص: 2</option>
+        <option value="3">عدد الأشخاص: 3</option>
+        <option value="4">عدد الأشخاص: 4</option>
+        <option value="5">عدد الأشخاص: 5</option>
+      </select>
+
+      <textarea id="note" placeholder="رسالة جميلة للعروسين (اختياري)"></textarea>
+
+      <button class="primary" type="submit">
+        إرسال الرد عبر WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  MADE WITH LOVE BY LUNA INVITATIONS
+</footer>
+
+<script>
+/* ==================================
+   بيانات العروسين
+================================== */
+
+const wedding = {
+  groom: "أحمد",
+  bride: "ليلى",
+  year: 2027,
+  month: 6,
+  day: 15,
+  hour: 19,
+  minute: 0,
+  venue: "اسم قاعة الأفراح",
+  address: "عنوان القاعة، هولندا",
+  map: "https://www.google.com/maps",
+
+  // رقم واتساب لاستقبال الردود
+  whatsapp: "31644103929"
+};
+
+/* ================================== */
+
+function showWeddingInfo() {
+  document.getElementById("groomCover").textContent = wedding.groom;
+  document.getElementById("brideCover").textContent = wedding.bride;
+
+  document.getElementById("dateCover").textContent =
+    `${wedding.day} / ${wedding.month} / ${wedding.year}`;
+
+  document.getElementById("venueName").textContent = wedding.venue;
+  document.getElementById("venueAddress").textContent = wedding.address;
+  document.getElementById("mapLink").href = wedding.map;
+
+  const date = new Date(wedding.year, wedding.month - 1, wedding.day);
+
+  document.getElementById("dateText").textContent =
+    date.toLocaleDateString("ar", {
+      weekday:"long",
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    });
+
+  document.getElementById("calendarMonth").textContent =
+    date.toLocaleDateString("ar", {
+      year:"numeric",
+      month:"long"
+    });
+
+  const grid = document.getElementById("calendarGrid");
+
+  const firstDay = new Date(
+    wedding.year, wedding.month - 1, 1
+  ).getDay();
+
+  const totalDays = new Date(
+    wedding.year, wedding.month, 0
+  ).getDate();
+
+  ["ح","ن","ث","ر","خ","ج","س"].forEach(d => {
+    const s = document.createElement("span");
+    s.textContent = d;
+    s.className = "gold";
+    grid.appendChild(s);
+  });
+
+  for(let i=0; i<firstDay; i++) {
+    grid.appendChild(document.createElement("span"));
+  }
+
+  for(let i=1; i<=totalDays; i++) {
+    const s = document.createElement("span");
+    s.textContent = i;
+
+    if(i === wedding.day) {
+      s.className = "chosen";
+    }
+
+    grid.appendChild(s);
+  }
+}
+
+function openEnvelope() {
+  document.getElementById("envelopeBox").classList.add("open");
+
+  setTimeout(() => {
+    go("cover");
+  }, 650);
+}
+
+function go(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+const weddingTime = new Date(
+  wedding.year,
+  wedding.month - 1,
+  wedding.day,
+  wedding.hour,
+  wedding.minute
+).getTime();
+
+function updateCountdown() {
+  const distance = weddingTime - Date.now();
+
+  if(distance <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(distance / 3600000) % 24;
+
+  document.getElementById("minutes").textContent =
+    Math.floor(distance / 60000) % 60;
+
+  document.getElementById("seconds").textContent =
+    Math.floor(distance / 1000) % 60;
+}
+
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const attendance = document.getElementById("attendance").value;
+  const guests = document.getElementById("guests").value;
+  const note = document.getElementById("note").value.trim();
+
+  const message =
+`💍 رد على دعوة زفاف ${wedding.groom} و${wedding.bride}
+
+الاسم: ${name}
+الحضور: ${attendance}
+عدد الأشخاص: ${guests}
+الرسالة: ${note || "لا توجد"}
+
+Luna Invitations`;
+
+  const url =
+    "https://wa.me/" +
+    wedding.whatsapp +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+});
+
+showWeddingInfo();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
